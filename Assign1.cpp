@@ -16,6 +16,11 @@ private:
 	
 	void setPotion(int count, int* p_HPPotion, int* p_MPPotion)
 	{
+		*p_HPPotion = count;
+		*p_MPPotion = count;
+	}
+	void addPotion(int count, int* p_HPPotion, int* p_MPPotion)
+	{
 		*p_HPPotion += count;
 		*p_MPPotion += count;
 	}
@@ -72,7 +77,7 @@ public:
 	void levelup()
 	{
 		cout << "* 레벨업! HP/MP 포션이 지급됩니다." << endl;
-		setPotion(1, &hppotioncnt, &mppotioncnt);
+		addPotion(1, &hppotioncnt, &mppotioncnt);
 		cout << "남은 HP/MP 포션 수: " << hppotioncnt << "/" << mppotioncnt << endl;
 		mylevel++;
 		cout << "현재 레벨: " << mylevel<<endl;
@@ -105,8 +110,6 @@ public:
 	character()
 	{
 		status = new int[7];
-		hppotioncnt = 0;
-		mppotioncnt = 0;
 		setPotion(5, &hppotioncnt, &mppotioncnt);
 		for (int i = 0; i < 7; i++)
 		{
